@@ -12,7 +12,8 @@ Relaydesk is a customer communications hub. Staff create message templates, get 
 |---|---|
 | Backend | ASP.NET Core Web API and .NET Worker Service on .NET 10 |
 | Frontend | Angular (current stable), Angular Material, TypeScript |
-| Data | SQL Server, Azure SQL, Entity Framework Core |
+| SQL Server, Azure SQL, ADO.NET (Microsoft.Data.SqlClient), no ORM |
+| Sign-in | Microsoft Entra ID with OpenID Connect and OAuth 2.0, MSAL for Angular |
 | Messaging | Azure Service Bus |
 | Testing | xUnit, Angular's default test runner, Playwright, Postman CLI |
 | Delivery | Docker, GitHub Actions, Azure |
@@ -44,7 +45,7 @@ Rules that must not be broken:
 src/
   Relaydesk.Domain          entities and business rules, no dependencies
   Relaydesk.Application     use cases and interfaces, depends on Domain
-  Relaydesk.Infrastructure  EF Core, queue, AI, email; implements the interfaces
+  Relaydesk.Infrastructure  SQL data access, queue, AI, email; implements the interfaces
   Relaydesk.Api             controllers, authentication, setup
   Relaydesk.Worker          queue consumer and sender
 web/                        Angular app
@@ -52,7 +53,7 @@ tests/
 docs/                       user stories, decisions, diagrams
 ```
 
-Dependencies point inward. Controllers stay thin. EF entities are never returned from the API.
+Dependencies point inward. Controllers stay thin. Database row objects are never returned from the API; map them to response records.
 
 ## 4. Code
 
@@ -113,6 +114,8 @@ Follow the Microsoft C# coding conventions and the Angular style guide. Formatte
 - No `SELECT *`
 - Schema changes only through EF Core migrations
 - Parameterized queries only
+- Never build SQL by joining strings; pass every value as a parameter
+- Write data access with ADO.NET inside the Infrastructure project, behind interfaces defined in Application
 - Store times in UTC
 - Index what is queried; explain any hand-written query
 
@@ -127,7 +130,7 @@ Follow the Microsoft C# coding conventions and the Angular style guide. Formatte
 
 - No secrets in code or Git. Use .NET user secrets locally and Azure Key Vault in the cloud.
 - Use only made-up customer data and email/SMS sandboxes.
-- Check authorization on the server for every protected action.
+- Validate the access token and check the user's role on the server for every protected action.
 - No personal data in logs.
 
 ## 6. Testing

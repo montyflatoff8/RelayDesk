@@ -4,11 +4,12 @@
 
 ## Access
 
-### US-01 Sign in
-As a staff member, I want to sign in so that only staff can use Relaydesk.
+### US-01 Sign in with Microsoft
+As a staff member, I want to sign in with my Microsoft account so that only staff can use Relaydesk.
 
-- Valid credentials open the app; invalid ones show an error that does not say which part was wrong
-- Every page and endpoint except sign-in and health requires a signed-in user
+- Unsigned users are sent to the Microsoft sign-in page and returned to the app afterwards
+- Every page and endpoint except health requires a valid token
+- A user's role (Author or Approver) comes from their Microsoft Entra app role
 - Actions outside the user's role are rejected by the server
 
 ## Templates and approval
