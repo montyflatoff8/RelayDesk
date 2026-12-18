@@ -12,7 +12,7 @@ Relaydesk is a customer communications hub. Staff create message templates, get 
 |---|---|
 | Backend | ASP.NET Core Web API and .NET Worker Service on .NET 10 |
 | Frontend | Angular (current stable), Angular Material, TypeScript |
-| SQL Server, Azure SQL, ADO.NET (Microsoft.Data.SqlClient), no ORM |
+| Data | SQL Server, Azure SQL, ADO.NET (Microsoft.Data.SqlClient), no ORM |
 | Sign-in | Microsoft Entra ID with OpenID Connect and OAuth 2.0, MSAL for Angular |
 | Messaging | Azure Service Bus |
 | Testing | xUnit, Angular's default test runner, Playwright, Postman CLI |
@@ -112,7 +112,7 @@ Follow the Microsoft C# coding conventions and the Angular style guide. Formatte
 - Keywords in capitals, one column per line
 - `PascalCase` table and column names
 - No `SELECT *`
-- Schema changes only through EF Core migrations
+- Schema changes only through numbered SQL scripts in the repo (such as `001-create-users.sql`), applied in order by a small migration runner
 - Parameterized queries only
 - Never build SQL by joining strings; pass every value as a parameter
 - Write data access with ADO.NET inside the Infrastructure project, behind interfaces defined in Application
