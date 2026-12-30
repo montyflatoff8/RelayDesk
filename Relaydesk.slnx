@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Relaydesk.Api/Relaydesk.Api.csproj" />
+    <Project Path="src/Relaydesk.Application/Relaydesk.Application.csproj" />
+    <Project Path="src/Relaydesk.Domain/Relaydesk.Domain.csproj" />
+    <Project Path="src/Relaydesk.Infrastructure/Relaydesk.Infrastructure.csproj" />
+    <Project Path="src/Relaydesk.Worker/Relaydesk.Worker.csproj" />
+  </Folder>
+</Solution>
