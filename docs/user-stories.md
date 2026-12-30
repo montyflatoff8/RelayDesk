@@ -20,6 +20,7 @@ As an Author, I want to write a reusable template so that messages are consisten
 - A template has a name, channel, subject (email only) and body
 - The body can use placeholders such as `{{FirstName}}`; unknown placeholders are rejected
 - A new template is a Draft
+- Only its author can edit a template
 - Editing an approved template returns it to Draft
 
 ### US-03 Submit and review a template
@@ -28,13 +29,22 @@ As an Approver, I want to review templates so that nothing unchecked reaches cus
 - An Author can submit a Draft for approval
 - An Approver can approve it, or reject it with a reason
 - Nobody can approve their own template
+- Every approval and rejection is kept as history, with who decided, when, and the text reviewed
+- Approval fails if the template changed while it was being reviewed
+
+### US-11 Deactivate a template
+As an Approver, I want to retire a template so that it is no longer used.
+
+- Only an Approver can deactivate or reactivate a template
+- Templates are never deleted
+- A deactivated template keeps its history and name
 
 ## Sending
 
 ### US-04 Send a message
 As an Author, I want to send an approved template to a customer segment.
 
-- Only approved templates can be selected
+- Only approved, active templates can be selected
 - The message keeps a copy of the subject and body, so later template edits do not change it
 - The worker finds the segment's customers on-premises and fills in the placeholders
 - A queue message delivered twice does not send twice
@@ -45,6 +55,15 @@ As a customer, I want no messages on a channel I opted out of.
 - Opted-out customers are skipped on that channel
 - A skipped delivery is recorded as Skipped
 - Opt-outs are kept on-premises
+- Opting back in keeps the history of the earlier opt-out
+
+### US-12 Remove a customer
+As a customer, I want my personal data erased when I ask to be removed.
+
+- Name, email and phone are erased and the customer is marked inactive
+- Inactive customers receive no messages
+- Send and opt-out history stay, linked by ID only
+- Removal is done on-premises with a SQL script
 
 ### US-06 Track delivery
 As an Author, I want to see what happened to a message.
