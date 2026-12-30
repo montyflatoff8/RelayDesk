@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Relaydesk.Domain\Relaydesk.Domain.csproj" />
+  </ItemGroup>
+</Project>
