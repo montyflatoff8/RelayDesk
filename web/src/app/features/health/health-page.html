@@ -1,0 +1,18 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>API health</mat-card-title>
+  </mat-card-header>
+  <mat-card-content role="status">
+    @switch (status()) {
+      @case ('checking') {
+        <p>Checking the API...</p>
+      }
+      @case ('healthy') {
+        <p>The API is healthy.</p>
+      }
+      @case ('unreachable') {
+        <p>The API cannot be reached.</p>
+      }
+    }
+  </mat-card-content>
+</mat-card>
